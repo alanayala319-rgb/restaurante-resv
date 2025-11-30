@@ -1,0 +1,66 @@
+<div class="container mt-4">
+
+  <!-- Encabezado elegante -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="title-page">Mesas Registradas</h2>
+    <a routerLink="/mesas/agregar" class="btn btn-gold shadow-sm px-4 rounded-pill">
+      + Nueva Mesa
+    </a>
+  </div>
+
+  <!-- Card -->
+  <div class="card card-premium shadow">
+    <div class="card-body p-0">
+
+      <div class="table-responsive">
+        <table class="table table-hover table-premium align-middle mb-0">
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Capacidad</th>
+              <th>Estado</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let t of tables">
+              <td>{{ t.id }}</td>
+              <td class="fw-semibold text-dark">{{ t.nombre }}</td>
+              <td>{{ t.capacidad }} personas</td>
+
+              <td>
+                <span class="status-badge" [ngClass]="{
+                    'status-available': t.estado === 'Disponible',
+                    'status-occupied': t.estado === 'Ocupada',
+                    'status-reserved': t.estado === 'Reservada'
+                  }">
+                  {{ t.estado }}
+                </span>
+              </td>
+
+              <td class="text-center">
+                <button class="btn btn-delete shadow-sm px-3" (click)="deleteTable(t.id)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="tables.length === 0">
+              <td colspan="5" class="text-center py-4 text-muted fs-5">
+                No hay mesas registradas.
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+</div>

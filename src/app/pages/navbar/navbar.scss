@@ -1,0 +1,43 @@
+/* PALETA */
+$primary: #1B263B; // azul premium
+$gold: #D4AF37; // oro elegante
+$white-soft: #F8F7F4;
+
+/* NAVBAR PREMIUM */
+.navbar-premium {
+  background-color: $primary;
+}
+
+.navbar-premium .navbar-brand {
+  color: $white-soft !important;
+  font-size: 1.25rem;
+}
+
+.navbar-premium .nav-link {
+  color: lighten($white-soft, 10%) !important;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.navbar-premium .nav-link.active,
+.navbar-premium .nav-link:hover {
+  color: $gold !important;
+  text-shadow: 0px 0px 6px rgba(212, 175, 55, 0.5);
+}
+
+.text-gold {
+  color: $gold !important;
+}
+
+/* Botón Oro elegante */
+.btn-gold {
+  background-color: $gold;
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.btn-gold:hover {
+  background-color: darken($gold, 12%);
+}

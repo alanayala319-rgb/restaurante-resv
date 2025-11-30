@@ -1,0 +1,83 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-white border-0 pt-4 pb-0 text-center">
+          <h3 class="title mb-0">Nueva Reservación</h3>
+          <p class="text-muted small">Complete los datos para registrar una reserva</p>
+        </div>
+        <div class="card-body p-4">
+          <form (ngSubmit)="submitForm()" #reservationForm="ngForm">
+
+            <div class="form-floating mb-3">
+              <input type="text" class="form-control" id="nombre" placeholder="Nombre del Cliente"
+                [(ngModel)]="reservation.nombre" name="nombre" required #nombre="ngModel">
+              <label for="nombre">Nombre del Cliente</label>
+              <div *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)" class="text-danger small mt-1">
+                El nombre es requerido.
+              </div>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="tel" class="form-control" id="telefono" placeholder="Teléfono"
+                [(ngModel)]="reservation.telefono" name="telefono" required #telefono="ngModel">
+              <label for="telefono">Teléfono</label>
+              <div *ngIf="telefono.invalid && (telefono.dirty || telefono.touched)" class="text-danger small mt-1">
+                El teléfono es requerido.
+              </div>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="date" class="form-control" id="fecha" [(ngModel)]="reservation.fecha" name="fecha"
+                    required #fecha="ngModel">
+                  <label for="fecha">Fecha</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="time" class="form-control" id="hora" [(ngModel)]="reservation.hora" name="hora" required
+                    #hora="ngModel">
+                  <label for="hora">Hora</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-floating mb-3">
+              <input type="number" class="form-control" id="num_personas" placeholder="Número de Personas" min="1"
+                [(ngModel)]="reservation.num_personas" name="num_personas" required #personas="ngModel">
+              <label for="num_personas">Número de Personas</label>
+            </div>
+
+            <div class="form-floating mb-4">
+              <select class="form-select" id="mesa_id" [(ngModel)]="reservation.mesa_id" name="mesa_id" required
+                #mesa="ngModel">
+                <option [ngValue]="null" disabled>Seleccione una mesa</option>
+                <option *ngFor="let m of mesas" [ngValue]="m.id">
+                  {{ m.nombre }} - Capacidad: {{ m.capacidad }} personas
+                </option>
+              </select>
+              <label for="mesa_id">Mesa</label>
+              <div *ngIf="mesa.invalid && (mesa.dirty || mesa.touched)" class="text-danger small mt-1">
+                Debe seleccionar una mesa.
+              </div>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button class="btn btn-primary btn-lg rounded-pill shadow-sm" type="submit"
+                [disabled]="reservationForm.invalid">
+                Confirmar Reservación
+              </button>
+              <button class="btn btn-outline-secondary btn-lg rounded-pill border-0" type="button"
+                routerLink="/reservaciones">
+                Cancelar
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
