@@ -36,9 +36,9 @@ export class AgregarComponent implements OnInit {
   }
 
   loadMesas() {
-    this.mesasService.getAll().subscribe({
+    this.mesasService.getAll({ estado: 'Disponible' }).subscribe({
       next: (res: any[]) => {
-        this.mesas = res.filter(m => m.estado === 'Disponible');
+        this.mesas = res;
       },
       error: (err) => console.error(err)
     });

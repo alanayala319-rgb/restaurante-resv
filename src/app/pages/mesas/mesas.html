@@ -43,6 +43,10 @@
               </td>
 
               <td class="text-center">
+                <button *ngIf="t.estado === 'Ocupada'" class="btn btn-sm btn-outline-success shadow-sm px-3 me-2"
+                  (click)="freeTable(t.id)">
+                  Desocupar
+                </button>
                 <button class="btn btn-delete shadow-sm px-3" (click)="deleteTable(t.id)">
                   Eliminar
                 </button>

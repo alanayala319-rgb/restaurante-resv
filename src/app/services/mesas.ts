@@ -9,10 +9,10 @@ export class MesasService {
 
   private apiUrl = 'http://localhost:3000/mesas';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
-  getAll(): Observable<any[]> {
-    return this.http.get<any[]>(this.apiUrl);
+  getAll(params?: any): Observable<any[]> {
+    return this.http.get<any[]>(this.apiUrl, { params });
   }
 
   getById(id: number): Observable<any> {

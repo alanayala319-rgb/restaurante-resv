@@ -46,4 +46,13 @@ export class MesasComponent implements OnInit {
       });
     }
   }
+
+  freeTable(id: number) {
+    if (confirm('¿Estás seguro de desocupar esta mesa?')) {
+      this.mesasService.update(id, { estado: 'Disponible' }).subscribe({
+        next: () => this.loadTables(),
+        error: (err: any) => console.error(err)
+      });
+    }
+  }
 }
